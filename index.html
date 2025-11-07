@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>享哥哥手搖飲 - 線上訂購</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>🥤 享哥哥手搖飲</h1>
+                    <p>HPP 鮮榨梨可樂達 | 夏日限定特調</p>
+                </div>
+                <div class="cart-badge">
+                    <span class="cart-count" id="cartCount">0</span>
+                    <span class="cart-icon">🛒</span>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <!-- Customer Info Section -->
+            <section class="customer-section">
+                <h2>📋 基本資料</h2>
+                <form class="customer-form">
+                    <div class="form-group">
+                        <label for="customerName">姓名 <span class="required">*</span></label>
+                        <input type="text" id="customerName" placeholder="請輸入您的姓名" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">電話 <span class="required">*</span></label>
+                        <input type="tel" id="phone" placeholder="0912345678" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">郵件 <span class="required">*</span></label>
+                        <input type="email" id="email" placeholder="example@gmail.com" required>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Product Selection Section -->
+            <section class="product-section">
+                <h2>🥤 選擇飲料</h2>
+
+                <div class="selection-form">
+                    <div class="form-group">
+                        <label for="category">類別 <span class="required">*</span></label>
+                        <select id="category" required>
+                            <option value="">-- 請選擇類別 --</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="drink">品項 <span class="required">*</span></label>
+                        <select id="drink" required>
+                            <option value="">-- 請先選擇類別 --</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="size">尺寸 <span class="required">*</span></label>
+                            <select id="size" required>
+                                <option value="">-- 請選擇 --</option>
+                                <option value="M">中杯 (M)</option>
+                                <option value="L">大杯 (L)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="ice">冰塊 <span class="required">*</span></label>
+                            <select id="ice" required>
+                                <option value="">-- 請選擇 --</option>
+                                <option value="正常冰">正常冰</option>
+                                <option value="少冰">少冰</option>
+                                <option value="微冰">微冰</option>
+                                <option value="去冰">去冰</option>
+                                <option value="熱飲">熱飲</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="sugar">甜度 <span class="required">*</span></label>
+                            <select id="sugar" required>
+                                <option value="">-- 請選擇 --</option>
+                                <option value="正常糖">正常糖</option>
+                                <option value="七分糖">七分糖</option>
+                                <option value="半糖">半糖</option>
+                                <option value="三分糖">三分糖</option>
+                                <option value="微糖">微糖</option>
+                                <option value="無糖">無糖</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="quantity">數量 <span class="required">*</span></label>
+                            <input type="number" id="quantity" min="1" max="10" value="1" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="notes">特殊需求</label>
+                        <textarea id="notes" placeholder="例如：珍珠加量、鹹度調整等" rows="3"></textarea>
+                    </div>
+
+                    <div class="price-display">
+                        <span class="price-label">小計：</span>
+                        <span class="price-value" id="itemPrice">NT$ 0</span>
+                    </div>
+
+                    <button type="button" class="btn btn-primary" id="addToCartBtn">
+                        ➕ 加入購物車
+                    </button>
+                </div>
+            </section>
+
+            <!-- Shopping Cart Section -->
+            <section class="cart-section">
+                <div class="cart-header">
+                    <h2>🛒 購物車</h2>
+                    <div class="cart-total">
+                        <span class="total-label">總金額：</span>
+                        <span class="total-amount" id="cartTotal">NT$ 0</span>
+                    </div>
+                </div>
+
+                <div id="cartItems" class="cart-items">
+                    <div class="empty-cart">購物車空空如也 - 請先選購商品</div>
+                </div>
+
+                <div class="cart-actions">
+                    <button type="button" class="btn btn-secondary" id="clearCartBtn">
+                        🧹 清空購物車
+                    </button>
+                    <button type="button" class="btn btn-success" id="checkoutBtn">
+                        💳 結帳
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Notification -->
+        <div id="notification" class="notification"></div>
+
+        <!-- Loading Overlay -->
+        <div id="loadingOverlay" class="loading-overlay">
+            <div class="spinner"></div>
+            <p>正在提交訂單...</p>
+        </div>
+
+        <!-- Success Modal -->
+        <div id="successModal" class="modal">
+            <div class="modal-content success-content">
+                <div class="success-icon">✅</div>
+                <h2>訂單提交成功！</h2>
+                <p>感謝您的訂購，確認郵件已發送到您的信箱。</p>
+                <p class="order-id" id="orderId"></p>
+                <p class="small-text">⏰ 預計準備時間：15-20 分鐘</p>
+                <button type="button" class="btn btn-primary" id="closeSuccessBtn">
+                    完成
+                </button>
+            </div>
+        </div>
+
+        <!-- Error Modal -->
+        <div id="errorModal" class="modal">
+            <div class="modal-content error-content">
+                <div class="error-icon">❌</div>
+                <h2>訂單提交失敗</h2>
+                <p id="errorMessage">發生錯誤，請稍後再試</p>
+                <button type="button" class="btn btn-primary" id="closeErrorBtn">
+                    確定
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -57,6 +57,7 @@ const drinkMenu = {
 // 常數設定
 // ============================================
 
+// const WEBHOOK_URL = 'https://hook.us2.make.com/vo3ot6v2ryay9n6ubl7qy6vgjpnx5r2p'; // 需要替換為實際的 Webhook URL
 const WEBHOOK_URL = 'https://hook.us2.make.com/xxxxx'; // 需要替換為實際的 Webhook URL
 const NOTIFICATION_DURATION = 3000; // ms
 
